@@ -1,0 +1,21 @@
+{
+  "name": "utility-core-discord-bot",
+  "version": "1.0.0",
+  "description": "Production-ready Discord bot with 300+ prefix commands",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node src/index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": ["discord", "bot", "prefix", "utility"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "discord.js": "^14.14.1",
+    "discord-hybrid-sharding": "^2.1.5",
+    "mongoose": "^8.1.1",
+    "dotenv": "^16.4.1"
+  }
+}
