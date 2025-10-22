@@ -34,6 +34,36 @@ export async function handleButton(client, interaction) {
       case 'confirm':
         await handleConfirmButtons(interaction, params);
         break;
+      case 'logs':
+        await handleLogsButtons(interaction, params);
+        break;
+      case 'cr':
+        await handleCustomRoleButtons(interaction, params);
+        break;
+      case 'ar':
+        await handleAutoresponderButtons(interaction, params);
+        break;
+      case 'sticky':
+        await handleStickyButtons(interaction, params);
+        break;
+      case 'sr':
+        await handleSelfRoleButtons(interaction, params);
+        break;
+      case 'media':
+        await handleMediaButtons(interaction, params);
+        break;
+      case 'autonick':
+        await handleAutoNickButtons(interaction, params);
+        break;
+      case 'vm':
+        await handleVoiceMasterButtons(interaction, params);
+        break;
+      case 'backup':
+        await handleBackupButtons(interaction, params);
+        break;
+      case 'embed':
+        await handleEmbedButtons(interaction, params);
+        break;
       case 'cancel':
         await interaction.update({ 
           content: '❌ Action cancelled.', 
@@ -44,7 +74,7 @@ export async function handleButton(client, interaction) {
       default:
         logger.warn(`Unknown button action: ${action}`);
         await interaction.reply({ 
-          content: '⚠️ Unknown button interaction.', 
+          content: '⚠️ This button is not yet implemented. Feature coming soon!', 
           ephemeral: true 
         });
     }
@@ -152,5 +182,75 @@ async function handleConfirmButtons(interaction, params) {
     content: `✅ ${action} confirmed!`, 
     components: [], 
     embeds: [] 
+  });
+}
+
+async function handleLogsButtons(interaction, params) {
+  await interaction.reply({ 
+    content: '📋 Logs button interaction received. Use the command for full functionality.', 
+    ephemeral: true 
+  });
+}
+
+async function handleCustomRoleButtons(interaction, params) {
+  await interaction.reply({ 
+    content: '🎭 Custom role button interaction received. Use the command for full functionality.', 
+    ephemeral: true 
+  });
+}
+
+async function handleAutoresponderButtons(interaction, params) {
+  await interaction.reply({ 
+    content: '🤖 Auto-responder button interaction received. Use the command for full functionality.', 
+    ephemeral: true 
+  });
+}
+
+async function handleStickyButtons(interaction, params) {
+  await interaction.reply({ 
+    content: '📌 Sticky message button interaction received. Use the command for full functionality.', 
+    ephemeral: true 
+  });
+}
+
+async function handleSelfRoleButtons(interaction, params) {
+  await interaction.reply({ 
+    content: '🎭 Self-role button interaction received. Use the command for full functionality.', 
+    ephemeral: true 
+  });
+}
+
+async function handleMediaButtons(interaction, params) {
+  await interaction.reply({ 
+    content: '🖼️ Media channel button interaction received. Use the command for full functionality.', 
+    ephemeral: true 
+  });
+}
+
+async function handleAutoNickButtons(interaction, params) {
+  await interaction.reply({ 
+    content: '👤 Auto-nickname button interaction received. Use the command for full functionality.', 
+    ephemeral: true 
+  });
+}
+
+async function handleVoiceMasterButtons(interaction, params) {
+  await interaction.reply({ 
+    content: '🔊 Voice master button interaction received. Use the command for full functionality.', 
+    ephemeral: true 
+  });
+}
+
+async function handleBackupButtons(interaction, params) {
+  await interaction.reply({ 
+    content: '💾 Backup button interaction received. Use the command for full functionality.', 
+    ephemeral: true 
+  });
+}
+
+async function handleEmbedButtons(interaction, params) {
+  await interaction.reply({ 
+    content: '📧 Embed button interaction received. Use the command for full functionality.', 
+    ephemeral: true 
   });
 }
