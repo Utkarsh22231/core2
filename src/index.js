@@ -6,9 +6,24 @@ import { dirname, join } from 'path';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
+if (!process.env.TOKEN) {
+  logger.error('Missing required environment variable: TOKEN');
+  logger.error('Please add your Discord bot token using the Secrets tool in Replit');
+  process.exit(1);
+}
+
+if (!process.env.MONGO_URI) {
+  logger.error('Missing required environment variable: MONGO_URI');
+  logger.error('Please add your MongoDB connection string using the Secrets tool in Replit');
+  process.exit(1);
+}
+
+const shardCount = process.env.SHARD_COUNT === 'auto' ? 'auto' : (parseInt(process.env.SHARD_COUNT) || 1);
+const clusterCount = process.env.CLUSTER_COUNT === 'auto' ? 'auto' : (parseInt(process.env.CLUSTER_COUNT) || 1);
+
 const manager = new ClusterManager(join(__dirname, 'bot.js'), {
-  totalShards: process.env.SHARD_COUNT === 'auto' ? 'auto' : parseInt(process.env.SHARD_COUNT),
-  totalClusters: process.env.CLUSTER_COUNT === 'auto' ? 'auto' : parseInt(process.env.CLUSTER_COUNT),
+  totalShards: shardCount,
+  totalClusters: clusterCount,
   shardsPerClusters: 2,
   mode: 'process',
   token: process.env.TOKEN,
