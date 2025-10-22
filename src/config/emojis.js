@@ -1,4 +1,4 @@
-export default {
+export const emojis = {
   success: '✅',
   error: '❌',
   warning: '⚠️',
@@ -63,5 +63,10 @@ export default {
   minus: '➖',
   cross: '❎',
   check: '✔️',
-  pin: '📌'
+  pin: '📌',
+  list: '📋',
+  add: '➕',
+  remove: '➖'
 };
+
+export default emojis;

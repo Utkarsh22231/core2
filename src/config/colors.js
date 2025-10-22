@@ -1,4 +1,4 @@
-export default {
+export const colors = {
   primary: '#5865F2',
   success: '#57F287',
   error: '#ED4245',
@@ -18,3 +18,5 @@ export default {
   backup: '#16A085',
   developer: '#2C3E50'
 };
+
+export default colors;
