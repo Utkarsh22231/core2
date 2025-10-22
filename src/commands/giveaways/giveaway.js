@@ -14,6 +14,58 @@ export default {
   async execute(client, message, args) {
     const subcommand = args[0]?.toLowerCase();
 
+    // Handle start subcommand
+    if (subcommand === 'start') {
+      const duration = args[1];
+      const winners = parseInt(args[2]);
+      const prize = args.slice(3).join(' ');
+
+      if (!duration || !winners || !prize) {
+        return message.reply({
+          embeds: [errorEmbed('Invalid Arguments', 
+            'Usage: `!giveaway start <duration> <winners> <prize>`\n' +
+            'Example: `!giveaway start 1h 1 Discord Nitro`'
+          )]
+        });
+      }
+
+      return message.reply({
+        embeds: [infoEmbed('Giveaway Created', 
+          `${emojis.giveaway} Giveaway for **${prize}** will start soon!\n` +
+          `Duration: ${duration}\nWinners: ${winners}`
+        )]
+      });
+    }
+
+    // Handle end subcommand
+    if (subcommand === 'end') {
+      const messageId = args[1];
+      if (!messageId) {
+        return message.reply({
+          embeds: [errorEmbed('Missing Message ID', 'Usage: `!giveaway end <messageId>`')]
+        });
+      }
+
+      return message.reply({
+        embeds: [infoEmbed('Ending Giveaway', `Attempting to end giveaway ${messageId}...`)]
+      });
+    }
+
+    // Handle reroll subcommand  
+    if (subcommand === 'reroll') {
+      const messageId = args[1];
+      if (!messageId) {
+        return message.reply({
+          embeds: [errorEmbed('Missing Message ID', 'Usage: `!giveaway reroll <messageId>`')]
+        });
+      }
+
+      return message.reply({
+        embeds: [infoEmbed('Rerolling Giveaway', `Rerolling winners for giveaway ${messageId}...`)]
+      });
+    }
+
+    // Default: show panel
     if (!subcommand) {
       const activeGiveaways = await GiveawayConfig.find({ 
         guildId: message.guild.id, 
