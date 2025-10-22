@@ -1,5 +1,5 @@
 import { createEmbed, infoEmbed } from '../../utils/embedBuilder.js';
-import { createButton, createButtonRow, createSelectMenu, createSelectMenuRow } from '../../utils/buttonBuilder.js';
+import { createButton, createButtonRow, createSelectMenu, createSelectMenuRow, createLinkButton } from '../../utils/buttonBuilder.js';
 import { ButtonStyle } from 'discord.js';
 import emojis from '../../config/emojis.js';
 import settings from '../../config/settings.js';
@@ -64,8 +64,3 @@ export default {
     });
   }
 };
-
-function createLinkButton(url, label, emoji) {
-  const { createLinkButton: linkBtn } = require('../../utils/buttonBuilder.js');
-  return linkBtn(url, label, emoji);
-}

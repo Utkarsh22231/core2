@@ -62,5 +62,6 @@ export default {
   plus: '➕',
   minus: '➖',
   cross: '❎',
-  check: '✔️'
+  check: '✔️',
+  pin: '📌'
 };

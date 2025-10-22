@@ -1,6 +1,7 @@
 import { createEmbed, errorEmbed } from '../../utils/embedBuilder.js';
 import { isMaster } from '../../utils/permissionCheck.js';
 import emojis from '../../config/emojis.js';
+import { inspect } from 'util';
 
 export default {
   name: 'eval',
@@ -22,7 +23,7 @@ export default {
       let evaled = eval(code);
 
       if (typeof evaled !== 'string') {
-        evaled = require('util').inspect(evaled, { depth: 0 });
+        evaled = inspect(evaled, { depth: 0 });
       }
 
       if (evaled.length > 1900) {

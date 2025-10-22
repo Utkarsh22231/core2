@@ -1,0 +1,265 @@
+Create a fully functional, production-ready, **prefix-based Discord bot** named **Utility Core**, written entirely in **JavaScript (discord.js v14+)**.
+
+──────────────────────────────
+🔥 CORE SPECS
+──────────────────────────────
+• Prefix command system only (no slash commands).  
+• Must have **at least 300+ fully functional commands**.  
+• Every command must use **Discord Component Builders** (Buttons, Select Menus, Modals).  
+• Database: MongoDB (via mongoose).  
+• Each system must have its own model for efficiency.  
+• Support clustering and sharding using `discord-hybrid-sharding`.  
+• All configuration via interactive panels (no `!setup` command).  
+• Centralized emoji file for all icons.  
+• `.env` file with `TOKEN`, `MONGO_URI`, `PREFIX`, `MASTER_IDS`, `CLUSTER_COUNT`, `SHARD_COUNT`.  
+• Modular, category-based file structure.  
+• Anti-Nuke and Auto-Recovery system included.  
+• Master IDs have global access and bypass all restrictions.  
+
+──────────────────────────────
+📂 PROJECT STRUCTURE
+──────────────────────────────
+src/
+├── index.js (Cluster Manager)
+├── bot.js (Shard Initialization)
+├── commands/
+│   ├── admin/
+│   ├── antinuke/
+│   ├── automod/
+│   ├── moderation/
+│   ├── logs/
+│   ├── customrole/
+│   ├── utility/
+│   ├── giveaways/
+│   ├── autoresponder/
+│   ├── welcome/
+│   ├── voicemaster/
+│   ├── ticket/
+│   ├── sticky/
+│   ├── selfrole/
+│   ├── media/
+│   ├── autonick/
+│   ├── fun/
+│   ├── backup/
+│   └── developer/
+├── config/
+│   ├── emojis.js
+│   ├── settings.js
+│   └── colors.js
+├── database/
+│   ├── mongo.js
+│   └── models/
+│       ├── GuildConfig.js
+│       ├── AdminConfig.js
+│       ├── AutomodConfig.js
+│       ├── ModerationConfig.js
+│       ├── LogsConfig.js
+│       ├── CustomRoleConfig.js
+│       ├── GiveawayConfig.js
+│       ├── AutoresponderConfig.js
+│       ├── WelcomeConfig.js
+│       ├── VoiceMasterConfig.js
+│       ├── TicketConfig.js
+│       ├── StickyConfig.js
+│       ├── SelfRoleConfig.js
+│       ├── MediaConfig.js
+│       ├── AutoNickConfig.js
+│       ├── AntiNukeConfig.js
+│       ├── ChannelState.js
+│       ├── RoleState.js
+│       ├── WhitelistState.js
+│       ├── BackupState.js
+│       ├── CommandConfig.js
+│       └── RecoveryConfig.js
+├── handlers/
+│   ├── commandHandler.js
+│   ├── buttonHandler.js
+│   ├── eventHandler.js
+│   └── clusterHandler.js
+├── events/
+│   ├── ready.js
+│   ├── messageCreate.js
+│   ├── channelDelete.js
+│   ├── roleDelete.js
+│   ├── guildCreate.js
+│   └── guildDelete.js
+├── utils/
+│   ├── embedBuilder.js
+│   ├── buttonBuilder.js
+│   ├── panelUtils.js
+│   ├── logger.js
+│   ├── cacheUtils.js
+│   └── permissionCheck.js
+└── middlewares/
+    ├── masterCheck.js
+    ├── guildConfigLoader.js
+    └── errorHandler.js
+
+──────────────────────────────
+⚙️ ENV VARIABLES
+──────────────────────────────
+TOKEN=YOUR_BOT_TOKEN  
+MONGO_URI=YOUR_MONGO_URI  
+PREFIX=!  
+MASTER_IDS=123456789012345678,987654321098765432  
+CLUSTER_COUNT=auto  
+SHARD_COUNT=auto  
+
+──────────────────────────────
+💾 DATABASE MODELS
+──────────────────────────────
+Each module uses its own model for efficiency:
+- GuildConfig
+- AdminConfig
+- AutomodConfig
+- ModerationConfig
+- LogsConfig
+- CustomRoleConfig
+- GiveawayConfig
+- AutoresponderConfig
+- WelcomeConfig
+- VoiceMasterConfig
+- TicketConfig
+- StickyConfig
+- SelfRoleConfig
+- MediaConfig
+- AutoNickConfig
+- AntiNukeConfig
+- ChannelState (for channel recreation)
+- RoleState (for role recreation)
+- WhitelistState
+- BackupState
+- CommandConfig
+- RecoveryConfig
+
+──────────────────────────────
+🛡️ MASTER SYSTEM
+──────────────────────────────
+• MASTER_IDS are stored in `.env`.  
+• Master users bypass all cooldowns, restrictions, and permission checks.  
+• Masters can run dev-only commands like reload, eval, maintenance, cluster restart.  
+
+──────────────────────────────
+🧠 INTERACTIVE CONFIG SYSTEM
+──────────────────────────────
+Every command has an interactive panel using Buttons, Select Menus, and Modals via Component Builder.  
+No manual setup commands — configuration is always visual.
+
+──────────────────────────────
+🧱 ANTI-NUKE & RECOVERY SYSTEM
+──────────────────────────────
+• Detects unauthorized bans, kicks, channel/role deletions, webhook creations.  
+• Uses ChannelState and RoleState models to recreate deleted entities.  
+• Logs incidents, punishes unwhitelisted users, and alerts master users.  
+• Interactive configuration panel: enable/disable, set punishments, whitelist management.
+
+──────────────────────────────
+📋 COMMAND LIST (300+)
+──────────────────────────────
+### 🧩 ADMIN
+admin, admin add, admin remove, admin edit, admin list, admin reset,  
+extraowner add/remove/list/reset,  
+mainrole add/remove/list/reset,  
+modrole set/view/reset,  
+nightmode enable/disable/auto/status/reset/logs,  
+whitelist, unwhitelist, whitelisted, whitelistreset  
+
+### 🧱 ANTINUKE
+antinuke, antinuke enable, antinuke disable, antinuke config, antinuke settings,  
+antinuke punishments, antinuke whitelist add/remove/list/reset,  
+antinuke recovery enable/disable, antinuke test, antinuke reset  
+
+### 🤖 AUTOMOD
+automod, automod antispam setup, automod antilink setup,  
+automod antibadwords setup, automod antizalgo setup, automod anticaps setup,  
+automod whitelist manage, automod config, automod reset  
+
+### ⚖️ MODERATION
+ban, unban, unbanall, softban, kick, mute, unmute, muteall, unmuteall,  
+warn, warn remove, warn reset,  
+purge, purge bots, purge humans, purge links, purge attachments,  
+purge mentions, purge emojis, purge stickers, purge contains,  
+lock, unlock, lockall, unlockall,  
+slowmode, nick, block, unblock, hide, unhide, hideall, unhideall,  
+role, role user/all/humans/bots/cancel/status,  
+command config, command bypass role add/remove/list/reset,  
+command bypass user add/remove/list/reset, command reset  
+
+### 🪵 LOGS
+autologs, channellog, memberlog, messagelog, modlog, resetlog,  
+rolelog, serverlog, showlogs, voicelog  
+
+### 🧾 CUSTOM ROLE
+customrole, customrole add/remove/list/reset,  
+customrole reqrole add/remove/list/reset, customrole config  
+
+### ⚙️ UTILITY
+help, ping, uptime, vote, afk, avatar, banner, banner user, banner server,  
+setboost, boostcount, channelinfo, embed, invite, membercount, roleicon,  
+roleinfo, servericon, serverinfo, stats, steal, infoboard,  
+infoboard create/delete/list/resend  
+
+### 🎉 GIVEAWAY
+giveaway, giveaway start, giveaway end, giveaway list, giveaway reroll  
+
+### 💬 AUTORESPONDER
+autoresponder, autoresponder add/remove/list/test/reset  
+
+### 👋 WELCOME
+welcome, welcome setup, welcome test, welcome delete, welcome list,  
+welcome keyword, welcome reset, welcome edit,  
+autorole humans add/remove/list/reset,  
+autorole bots add/remove/list/reset  
+
+### 🔊 VOICEMASTER
+voicemaster, voicemaster setup, voicemaster list, voicemaster reset,  
+vckick, vckickall, vcmute, vcmuteall, vcdeafen, vcdeafenall,  
+vcundeafen, vcundeafenall, vcunmute, vcunmuteall,  
+vcpull, vcpush, vcrole humans/bots add/remove/list/reset  
+
+### 🎟️ TICKET
+ticket, ticket panel setup/list/reset/status,  
+ticket create, ticket close, ticket rename, ticket add, ticket remove  
+
+### 📌 STICKY
+sticky, sticky add/remove/list/reset  
+
+### 🧠 SELFROLE
+selfrole, selfrole setup, selfrole edit/delete/list/reset/cleanup  
+
+### 🖼️ MEDIA
+media, media channel add/remove/list/reset,  
+media whitelist role/user add/remove/list/reset  
+
+### 🧾 AUTONICK
+autonick, autonick setup/config/reset  
+
+### 😄 FUN
+iq, cute, wouldyourather, truth, dare, tictactoe,  
+ad, affect, badstonk, batslap, beautiful, bed, blur, bobross, caption, clown,  
+confused, dblack, dblue, deepfry, delete, doublestonk, facepalm, gay, greyscale,  
+heartbreaking, hitler, invert, jail, kiss, lisa, mms, reaction, spank, stonk, triggered  
+
+### 🧱 BACKUP & RECOVERY
+backup create, backup load, backup list, backup delete,  
+recovery enable/disable/status  
+
+### 💻 DEVELOPER / MASTER
+eval, reload, restart cluster/shard, shutdown, maintenance,  
+clusterstats, dbstats, broadcast, debugmode, about, uptime, memory, shard, status  
+
+──────────────────────────────
+💥 TOTAL: 310+ COMMANDS
+──────────────────────────────
+All commands must have:
+• Interactive embed-based panels for config and execution.  
+• Full MongoDB persistence.  
+• Central emoji usage.  
+• Consistent embed styles and color themes.  
+• Cooldowns, permissions, and master overrides.
+
+──────────────────────────────
+🎯 GOAL
+──────────────────────────────
+Build **Utility Core**, a scalable, interactive, prefix-based Discord bot with over 300 fully working commands, a clustered + sharded backend, MongoDB persistence, modular structure, anti-nuke + auto-recovery protection, and interactive configuration via Discord Component Builders.
+Every command must function visually with buttons, select menus, or modals — no text-only setup.
