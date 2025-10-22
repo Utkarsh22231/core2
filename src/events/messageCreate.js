@@ -3,6 +3,7 @@ import { isMaster } from '../utils/permissionCheck.js';
 import { errorEmbed } from '../utils/embedBuilder.js';
 import GuildConfig from '../database/models/GuildConfig.js';
 import CommandConfig from '../database/models/CommandConfig.js';
+import NoPrefixConfig from '../database/models/NoPrefixConfig.js';
 
 const cooldowns = new Map();
 
@@ -17,10 +18,28 @@ export default {
     }
 
     const prefix = guildConfig.prefix || settings.prefix;
-    if (!message.content.startsWith(prefix)) return;
-
-    const args = message.content.slice(prefix.length).trim().split(/ +/);
-    const commandName = args.shift().toLowerCase();
+    
+    const noPrefixConfig = await NoPrefixConfig.findOne({ 
+      guildId: message.guild.id, 
+      userId: message.author.id 
+    });
+    
+    const hasNoPrefix = noPrefixConfig && (
+      noPrefixConfig.lifetime || 
+      (noPrefixConfig.expiresAt && noPrefixConfig.expiresAt > new Date())
+    );
+    
+    let args, commandName;
+    
+    if (hasNoPrefix && !message.content.startsWith(prefix)) {
+      args = message.content.trim().split(/ +/);
+      commandName = args.shift().toLowerCase();
+    } else if (message.content.startsWith(prefix)) {
+      args = message.content.slice(prefix.length).trim().split(/ +/);
+      commandName = args.shift().toLowerCase();
+    } else {
+      return;
+    }
 
     const command = client.commands.get(commandName);
     if (!command) return;
@@ -75,7 +94,7 @@ export default {
     }
 
     try {
-      await command.execute(client, message, args);
+      await command.execute(message, args, client);
     } catch (error) {
       console.error(`Error executing command ${command.name}:`, error);
       message.reply({
